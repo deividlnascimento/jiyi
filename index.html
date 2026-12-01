@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jiyi (记忆) — Jogo da Memória Tech</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Cabeçalho e Indicador de Turno -->
+    <header>
+      <h1>Jiyi (记忆)</h1>
+      <p id="indicador-vez" class="status-vez">
+        Vez do: <span id="jogador-ativo">Jogador 1</span>
+      </p>
+    </header>
+
+    <!-- Placar para 2 Jogadores -->
+    <section class="placar">
+      <div id="card-jogador1" class="card-placar ativo">
+        <h3>Jogador 1</h3>
+        <p><span id="pontos-j1">0</span> pares</p>
+      </div>
+
+      <div id="card-jogador2" class="card-placar">
+        <h3>Jogador 2</h3>
+        <p><span id="pontos-j2">0</span> pares</p>
+      </div>
+    </section>
+
+    <!-- Tabuleiro (Grade 4x4 de 16 Cartas) -->
+    <main id="tabuleiro" class="tabuleiro-grid"></main>
+
+    <!-- Painel / Modal de Fim de Partida -->
+    <div id="modal-vitoria" class="modal escondido">
+      <h2 id="texto-vencedor"></h2>
+      <button id="btn-jogar-novamente" class="btn">Jogar Novamente</button>
+    </div>
+
+    <!-- Controles Globais -->
+    <div class="controles">
+      <button id="btn-reiniciar" class="btn">Reiniciar Partida</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
