@@ -1,10 +1,11 @@
 const tabuleiro = document.getElementById('tabuleiro');
-console.log(tabuleiro);
+let timer = null;
 
 tabuleiro.addEventListener('click', (evento) => {
   const carta = evento.target.closest('.carta');
 
   if (!carta) return;
+  if (!JogoEstado.estado.partidaIniciada) return;
   if (JogoEstado.estado.bloqueado) return;
   if (carta.classList.contains('virada')) return;
   if (carta.classList.contains('encontrada')) return;
@@ -12,11 +13,10 @@ tabuleiro.addEventListener('click', (evento) => {
 
   carta.classList.add('virada');
   JogoEstado.adicionarSelecionada(carta);
-  if (JogoEstado.estado.cartasSelecionadas.length === 2){
+  if (JogoEstado.estado.cartasSelecionadas.length === 2) {
     compararCartas();
   }
 });
-let timer = null;
 
 function compararCartas() {
   const [carta1, carta2] = JogoEstado.estado.cartasSelecionadas;
@@ -38,3 +38,12 @@ function compararCartas() {
     }, 1000);
   }
 }
+
+function cancelarTimer() {
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
+  }
+}
+
+window.Jogo = { cancelarTimer };
