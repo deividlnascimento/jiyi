@@ -5,6 +5,7 @@ const estado = {
   totalPares: 8,
   cartasSelecionadas: [],
   bloqueado: false,
+  partidaIniciada: false,
 };
 
 const el = {
@@ -74,16 +75,20 @@ function zerarEstado() {
 
 function iniciarPartida() {
   zerarEstado();
+  estado.partidaIniciada = true;
   esconderModal();
   atualizarUI();
+  el.btnReiniciar.textContent = "Reiniciar Partida";
   window.Baralho?.iniciar?.();
 }
 
 function reiniciarPartida() {
   window.Jogo?.cancelarTimer?.();
   zerarEstado();
+  estado.partidaIniciada = true;
   esconderModal();
   atualizarUI();
+  el.btnReiniciar.textContent = "Reiniciar Partida";
   window.Baralho?.iniciar?.();
 }
 
@@ -122,7 +127,13 @@ window.JogoEstado = {
   desbloquear,
 };
 
-el.btnReiniciar.addEventListener("click", reiniciarPartida);
+el.btnReiniciar.addEventListener("click", () => {
+  if (!estado.partidaIniciada) {
+    iniciarPartida();
+  } else {
+    reiniciarPartida();
+  }
+});
 el.btnJogarNovamente.addEventListener("click", reiniciarPartida);
 
 atualizarUI();
