@@ -45,7 +45,9 @@ A aplicação foi desenvolvida estritamente com tecnologias web nativas:
 jiyi-memory-game/
 ├── index.html          # Estrutura semântica da interface
 ├── style.css           # Estilização, grid responsivo e animações 3D
-├── script.js           # Lógica do jogo, estado e manipuladores de eventos
+├── estado.js           # Estado da partida, placar, vez, vitória e reinício
+├── baralho.js          # Baralho de 8 tecnologias, Fisher-Yates e renderização
+├── jogo.js             # Eventos de clique, comparação e temporizador de erro
 └── README.md           # Documentação do projeto
 ```
 
