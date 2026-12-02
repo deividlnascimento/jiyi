@@ -65,6 +65,16 @@ function iniciar() {
   const cartas = criarCartas();
   embaralhar(cartas);
   renderizar(cartas);
+
+  const tabuleiro = document.getElementById("tabuleiro");
+  const todas = tabuleiro.querySelectorAll(".carta");
+  todas.forEach((carta) => carta.classList.add("virada"));
+
+  window.JogoEstado?.bloquear?.();
+  window.Jogo?.agendarPreview?.(() => {
+    todas.forEach((carta) => carta.classList.remove("virada"));
+    window.JogoEstado?.desbloquear?.();
+  }, 500);
 }
 
 window.Baralho = { iniciar, embaralhar };

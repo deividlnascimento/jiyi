@@ -1,5 +1,6 @@
 const tabuleiro = document.getElementById('tabuleiro');
 let timer = null;
+let previewTimer = null;
 
 tabuleiro.addEventListener('click', (evento) => {
   const carta = evento.target.closest('.carta');
@@ -44,6 +45,20 @@ function cancelarTimer() {
     clearTimeout(timer);
     timer = null;
   }
+  if (previewTimer) {
+    clearTimeout(previewTimer);
+    previewTimer = null;
+  }
 }
 
-window.Jogo = { cancelarTimer };
+function agendarPreview(callback, ms) {
+  if (previewTimer) {
+    clearTimeout(previewTimer);
+  }
+  previewTimer = setTimeout(() => {
+    previewTimer = null;
+    callback();
+  }, ms);
+}
+
+window.Jogo = { cancelarTimer, agendarPreview };

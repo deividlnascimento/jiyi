@@ -24,15 +24,17 @@
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: clamp(12px, 2vh, 24px);
   color: var(--text);
   font-family: "Avenir Next", "Avenir", "Trebuchet MS", "Segoe UI", sans-serif;
   background:
     radial-gradient(ellipse at top, rgba(136, 183, 166, 0.08), transparent 52%),
     linear-gradient(180deg, #182120 0%, var(--bg) 100%);
+  overflow-x: hidden;
 }
 
 body::before {
@@ -50,22 +52,23 @@ body::before {
 .container {
   position: relative;
   width: min(100%, 680px);
-  padding: 32px 28px 28px;
+  padding: clamp(20px, 3vh, 32px) clamp(18px, 2.5vw, 28px) clamp(18px, 2.5vh, 28px);
   text-align: center;
   background: linear-gradient(180deg, rgba(38, 50, 48, 0.72), rgba(32, 43, 41, 0.88));
   border: 1px solid var(--line);
   border-radius: 20px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(6px);
+  margin-block: auto;
 }
 
 header {
-  margin-bottom: 28px;
+  margin-bottom: clamp(16px, 3vh, 28px);
 }
 
 header h1 {
   margin: 0;
-  font-size: clamp(2.2rem, 5.8vw, 3.4rem);
+  font-size: clamp(1.9rem, 5.2vw, 3.4rem);
   font-weight: 600;
   letter-spacing: 0.04em;
   line-height: 1.05;
@@ -77,12 +80,12 @@ header h1::after {
   display: block;
   width: 56px;
   height: 2px;
-  margin: 14px auto 0;
+  margin: clamp(10px, 1.8vh, 14px) auto 0;
   background: linear-gradient(90deg, transparent, var(--jade), transparent);
 }
 
 .status-vez {
-  margin: 16px 0 0;
+  margin: clamp(10px, 1.8vh, 16px) 0 0;
   font-size: 0.95rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -102,7 +105,7 @@ header h1::after {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 28px;
+  margin-bottom: clamp(16px, 3vh, 28px);
 }
 
 .card-placar {
@@ -151,9 +154,9 @@ header h1::after {
 .tabuleiro-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  width: min(100%, 460px);
-  margin: 0 auto 28px;
+  gap: clamp(8px, 1.4vmin, 12px);
+  width: min(100%, 440px, max(240px, calc(100dvh - 360px)));
+  margin: 0 auto clamp(16px, 3vh, 28px);
 }
 
 .carta {
@@ -272,12 +275,12 @@ header h1::after {
 }
 
 .controles {
-  margin-top: 4px;
+  margin-top: 0;
 }
 
 .btn {
   appearance: none;
-  padding: 12px 24px;
+  padding: 11px 22px;
   border: 1px solid rgba(136, 183, 166, 0.35);
   border-radius: 10px;
   background: rgba(136, 183, 166, 0.12);
@@ -305,36 +308,100 @@ header h1::after {
   outline-offset: 2px;
 }
 
-@media (max-width: 560px) {
-  body {
-    padding: 16px;
-  }
-
+@media (max-height: 760px) {
   .container {
-    padding: 24px 18px 22px;
-    border-radius: 16px;
+    padding: 18px 20px 16px;
   }
 
   header {
-    margin-bottom: 24px;
+    margin-bottom: 14px;
+  }
+
+  header h1::after {
+    margin-top: 10px;
+  }
+
+  .status-vez {
+    margin-top: 10px;
+    font-size: 0.88rem;
   }
 
   .placar {
     gap: 10px;
-    margin-bottom: 24px;
+    margin-bottom: 14px;
   }
 
   .card-placar {
-    padding: 14px;
+    padding: 12px 14px;
+  }
+
+  .card-placar h3 {
+    margin-bottom: 6px;
   }
 
   .card-placar p span {
-    font-size: 1.75rem;
+    font-size: 1.7rem;
   }
 
   .tabuleiro-grid {
+    width: min(100%, 420px, max(230px, calc(100dvh - 290px)));
+    margin-bottom: 14px;
+  }
+
+  .btn {
+    padding: 10px 20px;
+  }
+}
+
+@media (max-height: 620px) {
+  .container {
+    padding: 14px 16px 14px;
+    border-radius: 16px;
+  }
+
+  header h1 {
+    font-size: clamp(1.6rem, 4.8vw, 2.4rem);
+  }
+
+  header h1::after {
+    width: 44px;
+  }
+
+  .status-vez {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+
+  .card-placar p {
+    font-size: 1.25rem;
+  }
+
+  .card-placar p span {
+    font-size: 1.5rem;
+  }
+
+  .tabuleiro-grid {
+    width: min(100%, 400px, max(220px, calc(100dvh - 250px)));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding: 20px 16px 18px;
+    border-radius: 16px;
+  }
+
+  .placar {
     gap: 10px;
-    margin-bottom: 24px;
+  }
+
+  .card-placar {
+    padding: 12px;
+  }
+
+  .card-placar p span {
+    font-size: 1.65rem;
   }
 
   .face {
